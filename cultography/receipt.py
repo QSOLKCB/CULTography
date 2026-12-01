@@ -2,13 +2,16 @@
 import hashlib
 import json
 
-from . import __version__
+from .discourse import diffuse
 from .comparison import compare
 from .oracle import infer, ModelError
 
 SCHEMA = "cultography.receipt.v1"
 EXACT_ENGINE = "0.1.0"
 BP_SCHEMA = "cultography.propagation.v1"
+BP_ENGINE = "0.2.0"
+DISCOURSE_SCHEMA = "cultography.discourse.v1"
+DISCOURSE_ENGINE = "0.3.0"
 
 
 def canonical(value):
@@ -31,9 +34,16 @@ def run(experiment):
 
 def run_propagation(experiment, max_rounds=16):
     result = compare(experiment, max_rounds)
-    payload = {"schema": BP_SCHEMA, "engine": __version__,
+    payload = {"schema": BP_SCHEMA, "engine": BP_ENGINE,
                "experiment": json.loads(canonical(experiment)),
                "max_rounds": max_rounds, "result": result}
+    return {"payload": payload, "sha256": digest(payload)}
+
+
+def run_discourse(experiment):
+    result = diffuse(experiment)
+    payload = {"schema": DISCOURSE_SCHEMA, "engine": DISCOURSE_ENGINE,
+               "experiment": json.loads(canonical(experiment)), "result": result}
     return {"payload": payload, "sha256": digest(payload)}
 
 
@@ -47,7 +57,7 @@ def verify(receipt):
     fields = {"schema", "engine", "experiment", "result"}
     if payload.get("schema") == BP_SCHEMA:
         fields.add("max_rounds")
-    elif payload.get("schema") != SCHEMA:
+    elif payload.get("schema") not in (SCHEMA, DISCOURSE_SCHEMA):
         return False
     if set(payload) != fields:
         return False
@@ -55,9 +65,13 @@ def verify(receipt):
         if receipt["sha256"] != digest(payload):
             return False
         if payload["schema"] == BP_SCHEMA:
-            if payload["engine"] != __version__:
+            if payload["engine"] != BP_ENGINE:
                 return False
             replay = run_propagation(payload["experiment"], payload["max_rounds"])
+        elif payload["schema"] == DISCOURSE_SCHEMA:
+            if payload["engine"] != DISCOURSE_ENGINE:
+                return False
+            replay = run_discourse(payload["experiment"])
         else:
             if payload["engine"] != EXACT_ENGINE:
                 return False
