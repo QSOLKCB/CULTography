@@ -1,0 +1,5 @@
+{
+  "variables": {"opinion": ["-1", "0", "+1"]},
+  "factors": [{"scope": ["opinion"], "weights": ["1/4", "1/2", "1/4"]}],
+  "query": ["opinion"]
+}

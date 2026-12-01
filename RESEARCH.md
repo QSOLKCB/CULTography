@@ -1,0 +1,31 @@
+# Research scope
+
+## Question
+
+How do local beliefs, expressed beliefs, local compatibility, global realisability and empirical correctness differ? The initial laboratory addresses only exact finite probabilistic inference; it does not equate probability weights with psychological belief, consensus with truth, or graphical-model message passing with sheaf Laplacian diffusion.
+
+## Reference contract
+
+For a finite product state space X and nonnegative rational factor tables f_a with scopes S_a:
+
+    w(x) = product_a f_a(x restricted to S_a)
+    Z = sum_x w(x)
+    Z_e = sum_{x matching evidence e} w(x)
+    P(q | e) = sum_{x matching e and q} w(x) / Z_e
+
+If Z=0 no normalised model exists. If Z>0 but Z_e=0 the requested conditional is undefined. Otherwise exact enumeration is the reference result. Complexity is exponential in variable count; this is intentionally a small-case oracle and not a performance claim.
+
+## Early analytical controls
+
+The binary frustrated triangle has three pairwise inequality constraints. Each is satisfiable in isolation; all are jointly impossible because A != B and B != C imply A = C. Uniform distributions over the two unequal pair assignments agree on singleton overlaps but cannot be marginals of a joint probability distribution.
+
+Even and odd parity on three binary variables give distinct joint distributions with identical pair marginals. These controls distinguish existence and uniqueness. They illustrate general marginal extension obstructions, not an automatic refutation of any categorical theorem under different assumptions.
+
+Theorem 5.15 in the categorical belief propagation preprint is a proposed audit target, not a settled project finding. Before any claim about it, pin the paper revision, transcribe the precise definitions and hypotheses, and demonstrate that a counterexample satisfies them. General marginal counterexamples alone do not establish that an algorithm fails.
+
+## Reading
+
+- Jakob Hansen and Robert Ghrist, Opinion Dynamics on Discourse Sheaves (2020), arXiv:2005.12798 — https://arxiv.org/abs/2005.12798
+- Categorical Belief Propagation (2026), arXiv:2601.04456 — https://arxiv.org/abs/2601.04456
+
+Future work must explicitly distinguish numerical convergence, mathematical consistency, correctness against the oracle, and empirical validation. Synthetic agents are not classifications of people or communities. No claim about real groups follows from the present experiments.
