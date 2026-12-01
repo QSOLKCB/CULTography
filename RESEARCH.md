@@ -33,3 +33,7 @@ Future work must explicitly distinguish numerical convergence, mathematical cons
 ## CULT-002 conventional propagation
 
 The conventional factor-graph sum-product experiment is specified in [PROPAGATION.md](PROPAGATION.md). The loopy ternary control separates exact message convergence from exact singleton correctness; the frustrated triangle separates convergence from global normalisability. Neither experiment models discourse-sheaf diffusion or proves a theorem-specific claim.
+
+## CULT-003 discourse sheaves
+
+The [fixed-map discourse experiment](DISCOURSE.md) implements the Euclidean cellular sheaf Laplacian and explicit Euler steps, with pinned vertices. It distinguishes zero disagreement from constrained stationarity and private opinions from edge-specific expressions. Adaptive maps and theorem-specific audits are deferred.

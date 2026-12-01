@@ -6,6 +6,17 @@ Apache-2.0 licensed. A dependency-free Python reference implementation and a pla
 
 > Consensus is not truth. Convergence is not correctness. Local consistency is not global consistency.
 
+## v0.3.0 — DISCOURSE (CULT-003)
+
+Exact-rational fixed-map cellular sheaf diffusion with heterogeneous opinion/discourse dimensions, pinned vertices, energy descent and separate stationarity/global-section diagnostics.
+
+```sh
+uv run --no-project python -m cultography discourse experiments/discourse/pinned-conflict.json > discourse.json
+uv run --no-project python -m cultography verify discourse.json
+```
+
+Six synthetic controls explore ordinary consensus, selective disclosure, opposed expression, pinned conflict, a signed cycle and rectangular restriction maps. See [discourse contract](DISCOURSE.md).
+
 ## v0.2.0 — PROPAGATION (CULT-002)
 
 Conventional exact-rational sum-product on finite factor graphs, with deterministic synchronous rounds, exact fixed-point/repeat detection and singleton comparison against the independent exhaustive oracle.

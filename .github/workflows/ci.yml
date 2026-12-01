@@ -40,3 +40,13 @@ jobs:
             cmp "$RUNNER_TEMP/a.json" "$RUNNER_TEMP/b.json"
             python -m cultography verify "$RUNNER_TEMP/a.json"
           done
+      - name: Replay discourse fixtures twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          for fixture in experiments/discourse/*.json; do
+            python -m cultography discourse "$fixture" > "$RUNNER_TEMP/a.json"
+            python -m cultography discourse "$fixture" > "$RUNNER_TEMP/b.json"
+            cmp "$RUNNER_TEMP/a.json" "$RUNNER_TEMP/b.json"
+            python -m cultography verify "$RUNNER_TEMP/a.json"
+          done
