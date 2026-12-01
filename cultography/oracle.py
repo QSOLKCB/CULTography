@@ -49,6 +49,28 @@ def _scope(value, domains):
     return tuple(value)
 
 
+def _decimal(value):
+    """Format a nonnegative integer using bounded decimal chunks.
+
+    Avoid CPython's process-wide integer string conversion limit without
+    changing it. Every conversion below is at most nine decimal digits.
+    """
+    base = 10**9
+    chunks = []
+    while value >= base:
+        value, remainder = divmod(value, base)
+        chunks.append(f"{remainder:09d}")
+    return str(value) + "".join(reversed(chunks))
+
+
+def _rational(value):
+    """Canonical decimal numerator and optional reduced denominator."""
+    numerator = _decimal(value.numerator)
+    if value.denominator == 1:
+        return numerator
+    return numerator + "/" + _decimal(value.denominator)
+
+
 def infer(experiment):
     """Return exact partition, evidence mass, and conditional joint marginal.
 
@@ -112,12 +134,12 @@ def infer(experiment):
     return {
         "status": status,
         "assignments": count,
-        "partition": str(partition),
-        "evidence_weight": str(mass),
-        "evidence_probability": str(mass / partition) if partition else None,
+        "partition": _rational(partition),
+        "evidence_weight": _rational(mass),
+        "evidence_probability": _rational(mass / partition) if partition else None,
         "query": list(query),
         "marginal": [
-            {"states": list(states), "probability": str(weight / mass)}
+            {"states": list(states), "probability": _rational(weight / mass)}
             for states, weight in bins.items()
         ] if mass else None,
     }

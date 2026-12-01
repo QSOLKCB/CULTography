@@ -10,7 +10,7 @@ An experiment is a UTF-8 JSON object with variables, factors, query and optional
 
 Limits: 64 variables, 128 factors, 100,000 joint assignments, 128 characters per name/state, 16 MiB CLI input/output receipt size. These bounds are conservative defaults, not a guarantee of runtime for adversarial inputs. Use small synthetic cases. All arithmetic uses Python fractions.Fraction; no rounding.
 
-Output contains partition Z, unnormalised evidence weight, evidence probability (null if Z=0), assignment count, query, and normalised joint marginal (null if evidence weight=0). Rational numbers are reduced strings. A zero partition and impossible evidence are separate valid diagnostic results, not malformed input. All query assignments, including zero-probability ones, are emitted in declared query/domain order.
+Output contains partition Z, unnormalised evidence weight, evidence probability (null if Z=0), assignment count, query, and normalised joint marginal (null if evidence weight=0). Rational numbers are reduced decimal strings (numerator alone for integers, otherwise numerator/denominator). Output components may exceed Python's default integer-to-decimal conversion limit; the oracle serializes them using bounded decimal chunks without changing the interpreter-wide limit. The existing CLI receipt byte limit still applies. A zero partition and impossible evidence are separate valid diagnostic results, not malformed input. All query assignments, including zero-probability ones, are emitted in declared query/domain order.
 
 ## Receipts
 

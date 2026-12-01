@@ -90,6 +90,68 @@ class OracleTests(unittest.TestCase):
         model["query"] = other["query"] = list("ABC")
         self.assertNotEqual(probs(infer(model)), probs(infer(other)))
 
+    def test_large_exact_results(self):
+        # 35 individually legal 128-digit factors yield 4,446 digits.
+        power = "1" + "0" * 127
+        big = "1" + "0" * 4445
+        constants = [{"scope": [], "weights": [power]} for _ in range(35)]
+        model = {"variables": {"X": ["0"]}, "factors": constants, "query": ["X"]}
+        before = sys.get_int_max_str_digits()
+        result = infer(model)
+        self.assertEqual(result["partition"], big)
+        self.assertEqual(result["evidence_weight"], big)
+        self.assertEqual(result["evidence_probability"], "1")
+        self.assertTrue(verify(run(model)))
+
+        # Also exercise a large denominator in both mass fields.
+        model["factors"] = [{"scope": [], "weights": ["1/" + power]}
+                            for _ in range(35)]
+        result = infer(model)
+        self.assertEqual(result["partition"], "1/" + big)
+        self.assertEqual(result["evidence_weight"], "1/" + big)
+        self.assertTrue(verify(run(model)))
+
+        # Normalized probabilities can have large components too.
+        model = {"variables": {"X": ["0", "1"]}, "query": ["X"],
+                 "factors": [{"scope": ["X"], "weights": [power, 1]}
+                             for _ in range(35)]}
+        total = "1" + "0" * 4444 + "1"
+        result = infer(model)
+        self.assertEqual(result["partition"], total)
+        self.assertEqual([r["probability"] for r in result["marginal"]],
+                         [big + "/" + total, "1/" + total])
+        model["evidence"] = {"X": "1"}
+        result = infer(model)
+        self.assertEqual(result["evidence_probability"], "1/" + total)
+        self.assertEqual(result["evidence_weight"], "1")
+        self.assertTrue(verify(run(model)))
+        self.assertEqual(sys.get_int_max_str_digits(), before)
+
+    def test_large_cli_receipt(self):
+        power = "1" + "0" * 127
+        model = {"variables": {"X": ["0"]}, "query": ["X"],
+                 "factors": [{"scope": [], "weights": [power]}
+                             for _ in range(35)]}
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "model.json"
+            receipt = Path(tmp) / "receipt.json"
+            source.write_text(json.dumps(model))
+            command = [sys.executable, "-X", "int_max_str_digits=4300",
+                       "-m", "cultography"]
+            first = subprocess.run(command + ["run", str(source)], cwd=ROOT,
+                                   capture_output=True, check=False)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            self.assertEqual(json.loads(first.stdout)["payload"]["result"]["partition"],
+                             "1" + "0" * 4445)
+            second = subprocess.run(command + ["run", str(source)], cwd=ROOT,
+                                    capture_output=True, check=False)
+            self.assertEqual(second.returncode, 0, second.stderr)
+            self.assertEqual(first.stdout, second.stdout)
+            receipt.write_bytes(first.stdout)
+            replay = subprocess.run(command + ["verify", str(receipt)], cwd=ROOT,
+                                    capture_output=True, check=False)
+            self.assertEqual(replay.returncode, 0, replay.stderr)
+
     def test_bad_weights(self):
         for weight in (-1, True, 0.5, "1/0", "-1", "1.0", "nan"):
             with self.subTest(weight=weight):
