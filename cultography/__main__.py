@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from .oracle import ModelError
-from .receipt import canonical, run, verify
+from .receipt import canonical, run, run_propagation, verify
 
 MAX_INPUT_BYTES = 16 * 1024 * 1024
 
@@ -33,14 +33,18 @@ def load(path):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="CULT-001 exact inference")
-    parser.add_argument("command", choices=("run", "verify"))
+    parser = argparse.ArgumentParser(description="CULTography finite inference")
+    parser.add_argument("command", choices=("run", "propagate", "verify"))
     parser.add_argument("file")
+    parser.add_argument("--max-rounds", type=int, default=None)
     args = parser.parse_args(argv)
+    if args.max_rounds is not None and args.command != "propagate":
+        parser.error("--max-rounds is only valid with propagate")
     try:
         data = load(args.file)
-        if args.command == "run":
-            receipt = run(data)
+        if args.command in ("run", "propagate"):
+            receipt = (run(data) if args.command == "run" else
+                       run_propagation(data, 16 if args.max_rounds is None else args.max_rounds))
             encoded = canonical(receipt)
             if len(encoded) + 1 > MAX_INPUT_BYTES:
                 raise ModelError("receipt exceeds replay input limit")

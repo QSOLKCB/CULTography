@@ -6,9 +6,20 @@ Apache-2.0 licensed. A dependency-free Python reference implementation and a pla
 
 > Consensus is not truth. Convergence is not correctness. Local consistency is not global consistency.
 
+## v0.2.0 — PROPAGATION (CULT-002)
+
+Conventional exact-rational sum-product on finite factor graphs, with deterministic synchronous rounds, exact fixed-point/repeat detection and singleton comparison against the independent exhaustive oracle.
+
+```sh
+uv run --no-project python -m cultography propagate experiments/loopy-ternary.json --max-rounds 16 > bp.json
+uv run --no-project python -m cultography verify bp.json
+```
+
+The loopy ternary control has a uniform BP fixed point but exact marginals (13/35, 9/35, 13/35), with total variation 8/105. The frustrated triangle can also converge despite having no global distribution. These are analytical expectations checked by CI. See [propagation contract](PROPAGATION.md) for diagnostics and bounds.
+
 ## v0.1.0 — FOUNDATIONS (CULT-001)
 
-Exact inference on small finite factor models using exhaustive enumeration and rational arithmetic. This is an independent reference oracle for subsequent belief propagation algorithms, not itself belief propagation or a model of real people.
+Exact inference on small finite factor models using exhaustive enumeration and rational arithmetic. This is an independent reference oracle for belief propagation algorithms, not itself belief propagation or a model of real people.
 
 ### Run locally
 

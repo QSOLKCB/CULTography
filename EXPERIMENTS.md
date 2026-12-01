@@ -18,4 +18,4 @@ The run command emits an envelope containing payload (schema, engine version, co
 
 Verify checks the hash and recomputes the full receipt. An attacker can create a different valid receipt by changing the input and recomputing; this is not a signature or proof of provenance. Preserve the Git commit, Python version and original fixture independently for published evidence. No timestamps or timings are included in deterministic receipts. Exit codes: 0 success (including diagnostic zero mass), 1 verification mismatch, 2 invalid input or CLI usage. CLI outputs too large to replay are rejected.
 
-For cross-version replay retain the original engine; the verifier deliberately checks the full engine version and schema.
+For cross-version replay retain the original engine; the verifier checks the engine version and schema. CULT-002 keeps the unchanged exact engine at 0.1.0 even when the package version is 0.2.0. The separate propagation receipt schema is described in [PROPAGATION.md](PROPAGATION.md).

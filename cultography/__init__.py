@@ -1,2 +1,2 @@
-"""Exact finite inference reference implementation."""
-__version__ = "0.1.0"
+"""Finite inference and belief propagation laboratory."""
+__version__ = "0.2.0"

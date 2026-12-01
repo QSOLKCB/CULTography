@@ -29,3 +29,7 @@ Theorem 5.15 in the categorical belief propagation preprint is a proposed audit 
 - Categorical Belief Propagation (2026), arXiv:2601.04456 — https://arxiv.org/abs/2601.04456
 
 Future work must explicitly distinguish numerical convergence, mathematical consistency, correctness against the oracle, and empirical validation. Synthetic agents are not classifications of people or communities. No claim about real groups follows from the present experiments.
+
+## CULT-002 conventional propagation
+
+The conventional factor-graph sum-product experiment is specified in [PROPAGATION.md](PROPAGATION.md). The loopy ternary control separates exact message convergence from exact singleton correctness; the frustrated triangle separates convergence from global normalisability. Neither experiment models discourse-sheaf diffusion or proves a theorem-specific claim.
