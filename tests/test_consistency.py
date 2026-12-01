@@ -69,6 +69,22 @@ class ConsistencyTests(unittest.TestCase):
                            for row in witness if Fraction(row["probability"])})))
         self.assertEqual(parities, {(0,), (1,)})
 
+    def test_unique_on_boundary_with_full_local_support(self):
+        # All local cells are positive, but expected disagreements = 2
+        # forces 000 and 111 to zero. Both endpoint bounds for the one
+        # remaining parity degree of freedom coincide.
+        model = fixture("soft-triangle")
+        for context in model["contexts"]:
+            context["probabilities"] = ["1/6", "1/3", "1/3", "1/6"]
+        result = audit(model)
+        self.assertEqual(result["support_assignments"], 8)
+        self.assertEqual(result["rank"], 7)
+        self.assertEqual(result["status"], "unique")
+        self.assertTrue(result["search_exhausted"])
+        self.assertEqual([row["probability"] for row in result["witnesses"][0]],
+                         ["0"] + ["1/6"] * 6 + ["0"])
+        check_witness(self, model, result, result["witnesses"][0])
+
     def test_unique_chain(self):
         model = fixture("unique-chain")
         result = audit(model)
