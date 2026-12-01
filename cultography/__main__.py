@@ -1,0 +1,60 @@
+"""Offline command-line entry point."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .oracle import ModelError
+from .receipt import canonical, run, verify
+
+MAX_INPUT_BYTES = 16 * 1024 * 1024
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ModelError("duplicate JSON key: " + key)
+        result[key] = value
+    return result
+
+
+def reject_number(value):
+    raise ModelError("floating point and nonfinite JSON numbers are forbidden: " + value)
+
+
+def load(path):
+    with Path(path).open("rb") as stream:
+        data = stream.read(MAX_INPUT_BYTES + 1)
+    if len(data) > MAX_INPUT_BYTES:
+        raise ModelError("input byte limit exceeded")
+    return json.loads(data.decode("utf-8"), object_pairs_hook=unique_object,
+                      parse_float=reject_number, parse_constant=reject_number)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="CULT-001 exact inference")
+    parser.add_argument("command", choices=("run", "verify"))
+    parser.add_argument("file")
+    args = parser.parse_args(argv)
+    try:
+        data = load(args.file)
+        if args.command == "run":
+            receipt = run(data)
+            encoded = canonical(receipt)
+            if len(encoded) + 1 > MAX_INPUT_BYTES:
+                raise ModelError("receipt exceeds replay input limit")
+            print(encoded.decode("ascii"))
+        else:
+            if not verify(data):
+                print("receipt verification failed", file=sys.stderr)
+                return 1
+            print("receipt verified")
+    except (OSError, ValueError, TypeError, RecursionError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
