@@ -143,6 +143,7 @@ def propagate(model, max_rounds=16):
     period = None
     failed_round = None
     beliefs = None
+    belief_status = "unavailable"
     try:
         if any(not scope and not weights[0] for scope, weights in factors):
             raise _ZeroMessage
@@ -189,9 +190,11 @@ def propagate(model, max_rounds=16):
                     for k, indicator in enumerate(indicators[v])
                 ])
         except _ZeroMessage:
-            # Preserve the termination reason as an independent diagnostic.
-            pass
+            belief_status = "zero_belief"
+        except _ArithmeticLimit:
+            belief_status = "arithmetic_limit"
         else:
+            belief_status = "available"
             beliefs = {v: [{"state": s, "probability": _rational(p)}
                            for s, p in zip(domains[v], all_beliefs[v])]
                        for v in query}
@@ -201,4 +204,5 @@ def propagate(model, max_rounds=16):
         status = "arithmetic_limit"
     return {"topology": "forest" if _forest(domains, factors) else "cyclic",
             "status": status, "rounds": rounds, "period": period,
-            "failed_round": failed_round, "beliefs": beliefs}
+            "failed_round": failed_round, "belief_status": belief_status,
+            "beliefs": beliefs}

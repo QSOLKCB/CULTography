@@ -69,6 +69,28 @@ class PropagationTests(unittest.TestCase):
     def test_fixed_point_has_no_period(self):
         self.assertIsNone(propagate(fixture("loopy-ternary"))["period"])
 
+    def test_exact_period_four(self):
+        result = compare(fixture("periodic-pair"))
+        self.assertEqual(result["propagation"]["topology"], "cyclic")
+        self.assertEqual(result["propagation"]["status"], "periodic")
+        self.assertEqual(result["propagation"]["rounds"], 4)
+        self.assertEqual(result["propagation"]["period"], 4)
+        self.assertEqual(result["agreement"], "match")
+        self.assertEqual(propagate(fixture("periodic-pair"), 3)["status"], "round_limit")
+
+    def test_arithmetic_limit(self):
+        power = "1" + "0" * 127
+        model = {"variables": {"X": ["0", "1"]}, "query": ["X"],
+                 "factors": [{"scope": ["X"], "weights": [power, 1]}
+                             for _ in range(24)]}
+        result = compare(model)
+        self.assertEqual(result["propagation"]["status"], "arithmetic_limit")
+        self.assertEqual(result["propagation"]["rounds"], 1)
+        self.assertEqual(result["propagation"]["failed_round"], 2)
+        self.assertIsNone(result["propagation"]["beliefs"])
+        self.assertEqual(result["oracle"]["status"], "ok")
+        self.assertEqual(result["agreement"], "undefined")
+
     def test_round_limit(self):
         result = compare(fixture("correlated-pair"), 1)
         self.assertEqual(result["propagation"]["status"], "round_limit")
@@ -88,6 +110,7 @@ class PropagationTests(unittest.TestCase):
                  "evidence": {"X": "1"}}
         result = compare(model)
         self.assertEqual(result["oracle"]["status"], "impossible_evidence")
+        self.assertEqual(result["propagation"]["belief_status"], "zero_belief")
         self.assertIsNone(result["propagation"]["beliefs"])
         self.assertEqual(result["agreement"], "no_exact_distribution")
 
