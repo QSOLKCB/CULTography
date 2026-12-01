@@ -21,3 +21,5 @@ Verify checks the hash and recomputes the full receipt. An attacker can create a
 For cross-version replay retain the original engine; the verifier checks the engine version and schema. CULT-002 keeps the unchanged exact engine at 0.1.0 even when the package version is 0.2.0. The separate propagation receipt schema is described in [PROPAGATION.md](PROPAGATION.md).
 
 CULT-003 adds a separate [discourse model and receipt schema](DISCOURSE.md), retaining the exact and propagation engine identifiers independently of package version.
+
+CULT-004 adds the [marginal consistency experiment format](CONSISTENCY.md), with its own receipt schema and unchanged legacy engine identifiers.

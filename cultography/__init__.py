@@ -1,2 +1,2 @@
-"""Finite inference, belief propagation and discourse sheaf laboratory."""
-__version__ = "0.3.0"
+"""Finite inference, belief propagation, discourse and consistency laboratory."""
+__version__ = "0.4.0"

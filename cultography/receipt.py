@@ -3,6 +3,7 @@ import hashlib
 import json
 
 from .discourse import diffuse
+from .consistency import audit
 from .comparison import compare
 from .oracle import infer, ModelError
 
@@ -12,6 +13,8 @@ BP_SCHEMA = "cultography.propagation.v1"
 BP_ENGINE = "0.2.0"
 DISCOURSE_SCHEMA = "cultography.discourse.v1"
 DISCOURSE_ENGINE = "0.3.0"
+CONSISTENCY_SCHEMA = "cultography.consistency.v1"
+CONSISTENCY_ENGINE = "0.4.0"
 
 
 def canonical(value):
@@ -47,6 +50,13 @@ def run_discourse(experiment):
     return {"payload": payload, "sha256": digest(payload)}
 
 
+def run_consistency(experiment):
+    result = audit(experiment)
+    payload = {"schema": CONSISTENCY_SCHEMA, "engine": CONSISTENCY_ENGINE,
+               "experiment": json.loads(canonical(experiment)), "result": result}
+    return {"payload": payload, "sha256": digest(payload)}
+
+
 def verify(receipt):
     """Check both integrity and exact replay; raise on malformed input."""
     if not isinstance(receipt, dict) or set(receipt) != {"payload", "sha256"}:
@@ -57,7 +67,7 @@ def verify(receipt):
     fields = {"schema", "engine", "experiment", "result"}
     if payload.get("schema") == BP_SCHEMA:
         fields.add("max_rounds")
-    elif payload.get("schema") not in (SCHEMA, DISCOURSE_SCHEMA):
+    elif payload.get("schema") not in (SCHEMA, DISCOURSE_SCHEMA, CONSISTENCY_SCHEMA):
         return False
     if set(payload) != fields:
         return False
@@ -72,6 +82,10 @@ def verify(receipt):
             if payload["engine"] != DISCOURSE_ENGINE:
                 return False
             replay = run_discourse(payload["experiment"])
+        elif payload["schema"] == CONSISTENCY_SCHEMA:
+            if payload["engine"] != CONSISTENCY_ENGINE:
+                return False
+            replay = run_consistency(payload["experiment"])
         else:
             if payload["engine"] != EXACT_ENGINE:
                 return False
