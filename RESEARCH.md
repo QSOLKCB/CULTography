@@ -21,7 +21,7 @@ The binary frustrated triangle has three pairwise inequality constraints. Each i
 
 Even and odd parity on three binary variables give distinct joint distributions with identical pair marginals. These controls distinguish existence and uniqueness. They illustrate general marginal extension obstructions, not an automatic refutation of any categorical theorem under different assumptions.
 
-Theorem 5.15 in the categorical belief propagation preprint is a proposed audit target, not a settled project finding. Before any claim about it, pin the paper revision, transcribe the precise definitions and hypotheses, and demonstrate that a counterexample satisfies them. General marginal counterexamples alone do not establish that an algorithm fails.
+Theorem 5.15 in the categorical belief propagation preprint is audited against the pinned v1 definitions in [THEOREM-5.15.md](THEOREM-5.15.md). The existence and uniqueness counterexamples apply to the stated marginalization setting; independent review remains required. They do not establish that HATCC fails.
 
 ## Reading
 
@@ -37,3 +37,7 @@ The conventional factor-graph sum-product experiment is specified in [PROPAGATIO
 ## CULT-003 discourse sheaves
 
 The [fixed-map discourse experiment](DISCOURSE.md) implements the Euclidean cellular sheaf Laplacian and explicit Euler steps, with pinned vertices. It distinguishes zero disagreement from constrained stationarity and private opinions from edge-specific expressions. Adaptive maps and theorem-specific audits are deferred.
+
+## CULT-004 marginal extension
+
+The [consistency audit](CONSISTENCY.md) treats prescribed marginals as equality constraints, not potentials. Exact bounded basis enumeration distinguishes feasibility and uniqueness from overlap agreement and returns explicit witnesses. The revision-specific audit identifies the precise hypotheses of Theorem 5.15. General cohomological diagnostics and holonomy remain future work.

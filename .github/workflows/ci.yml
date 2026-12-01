@@ -50,3 +50,13 @@ jobs:
             cmp "$RUNNER_TEMP/a.json" "$RUNNER_TEMP/b.json"
             python -m cultography verify "$RUNNER_TEMP/a.json"
           done
+      - name: Replay consistency fixtures twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          for fixture in experiments/consistency/*.json; do
+            python -m cultography audit "$fixture" > "$RUNNER_TEMP/a.json"
+            python -m cultography audit "$fixture" > "$RUNNER_TEMP/b.json"
+            cmp "$RUNNER_TEMP/a.json" "$RUNNER_TEMP/b.json"
+            python -m cultography verify "$RUNNER_TEMP/a.json"
+          done

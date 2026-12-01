@@ -6,6 +6,17 @@ Apache-2.0 licensed. A dependency-free Python reference implementation and a pla
 
 > Consensus is not truth. Convergence is not correctness. Local consistency is not global consistency.
 
+## v0.4.0 — CONTRADICTION (CULT-004)
+
+Exact local-to-global marginal extension audit with explicit overlap conflicts, nonnegative feasibility, unique/nonunique extension witnesses and honest search-budget diagnostics.
+
+```sh
+uv run --no-project python -m cultography audit experiments/consistency/soft-triangle.json > audit.json
+uv run --no-project python -m cultography verify audit.json
+```
+
+Seven synthetic controls include a strictly positive globally infeasible triangle and parity-based nonuniqueness. See [consistency contract](CONSISTENCY.md) and the [revision-specific theorem audit](THEOREM-5.15.md).
+
 ## v0.3.0 — DISCOURSE (CULT-003)
 
 Exact-rational fixed-map cellular sheaf diffusion with heterogeneous opinion/discourse dimensions, pinned vertices, energy descent and separate stationarity/global-section diagnostics.
