@@ -1,0 +1,32 @@
+{
+  "kind": "evidence",
+  "nodes": {
+    "A": 1,
+    "B": 1,
+    "C": 1
+  },
+  "links": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "A"
+    ]
+  ],
+  "events": [
+    {
+      "id": "observation",
+      "likelihood_ratio": 2,
+      "seeds": [
+        "A"
+      ]
+    }
+  ],
+  "steps": 12
+}

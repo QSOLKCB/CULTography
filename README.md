@@ -6,6 +6,18 @@ Apache-2.0 licensed. A dependency-free Python reference implementation and a pla
 
 > Consensus is not truth. Convergence is not correctness. Local consistency is not global consistency.
 
+## v0.6.0 — ECHO CHAMBERS (CULT-006)
+
+Exact fundamental-cycle holonomy for invertible discourse maps and independent repeated-evidence/provenance experiments. Compare common fixed-space dimension against coboundary nullity; compare naive packet counting against immutable-ID deduplication.
+
+```sh
+uv run --no-project python -m cultography echo experiments/echo/signed-cycle.json > holonomy.json
+uv run --no-project python -m cultography echo experiments/echo/single-source-ring.json > echo.json
+uv run --no-project python -m cultography verify echo.json
+```
+
+Ten synthetic controls distinguish nontrivial transport from repeated evidence, including an acyclic diamond and independent-source comparison. See [ECHO.md](ECHO.md).
+
 ## v0.5.0 — MASKS (CULT-005)
 
 Adaptive opinion and expression maps with independently frozen blocks, exact alternating gradient steps, a map-drift regularizer and separately recorded private drift, map drift and public disagreement.

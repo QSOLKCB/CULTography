@@ -45,3 +45,7 @@ The [consistency audit](CONSISTENCY.md) treats prescribed marginals as equality 
 ## CULT-005 adaptive expression
 
 The [adaptive expression experiment](MASKS.md) extends fixed discourse maps using exact alternating block descent with optional map-drift regularization. Private movement and public agreement are measured separately; zero-map collapse is a degeneracy control. The model does not infer deception or motive in real people.
+
+## CULT-006 cycle transport and provenance
+
+The [echo experiments](ECHO.md) separate invertible linear holonomy from repeated likelihood contributions. Fundamental rooted cycle constraints agree with exact coboundary nullity; the separate evidence control assumes immutable observation IDs and conditional independence between distinct IDs. No claim about HATCC or arbitrary correlated evidence follows.

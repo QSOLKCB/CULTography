@@ -25,3 +25,5 @@ CULT-003 adds a separate [discourse model and receipt schema](DISCOURSE.md), ret
 CULT-004 adds the [marginal consistency experiment format](CONSISTENCY.md), with its own receipt schema and unchanged legacy engine identifiers.
 
 CULT-005 adds the [adaptive expression model and receipt schema](MASKS.md), retaining all earlier engine identifiers.
+
+CULT-006 adds [cycle transport and evidence propagation models](ECHO.md) under a distinct replay schema, with earlier engine identifiers unchanged.
