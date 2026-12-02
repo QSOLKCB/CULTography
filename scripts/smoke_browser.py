@@ -23,6 +23,27 @@ HARNESS = r"""
   const encode=s=>{const bytes=new TextEncoder().encode(s);let out='';for(let i=0;i<bytes.length;i+=8192)out+=String.fromCharCode(...bytes.slice(i,i+8192));return btoa(out);};
   try {
     assert($('trust').textContent==='Build-time Python replay','initial receipt');
+    // Exercise the actual receipt download handler and file input, not just its serializer.
+    let downloaded;
+    const originalURL=URL.createObjectURL,originalClick=HTMLAnchorElement.prototype.click;
+    try {
+      URL.createObjectURL=blob=>{downloaded=blob;return originalURL.call(URL,blob);};
+      HTMLAnchorElement.prototype.click=function(){};
+      $('receipt').click();
+    } finally {
+      URL.createObjectURL=originalURL;HTMLAnchorElement.prototype.click=originalClick;
+    }
+    assert(downloaded instanceof Blob,'receipt download');
+    const text=await downloaded.text();
+    assert(text===CultEngine.canonicalJSON(JSON.parse(text))+'\n','canonical download');
+    const transfer=new DataTransfer();
+    transfer.items.add(new File([downloaded],'receipt.json',{type:'application/json'}));
+    $('file').files=transfer.files;
+    $('file').dispatchEvent(new Event('change'));
+    for(let i=0;i<50&&$('trust').textContent!=='Imported · unverified';i++)await new Promise(resolve=>setTimeout(resolve,10));
+    assert($('trust').textContent==='Imported · unverified','receipt file reimport');
+    put('receipt-export',encode(text));
+    $('reset').click();
     $('edit-graph').click();
     assert($('trust').textContent==='No result','edit invalidates');
     const nodes=[...$('network').querySelectorAll('[role=button]')];
@@ -78,10 +99,15 @@ with tempfile.TemporaryDirectory() as tmp:
     sys.path.insert(0, str(ROOT))
     from cultography.lab import verify
     assert verify(receipt)
+    downloaded = base64.b64decode(extract(dom, "receipt-export"), validate=True)
+    from cultography.receipt import canonical
+    imported = json.loads(downloaded)
+    assert downloaded == canonical(imported) + b"\n"
+    assert verify(imported)
     assert len(receipt["payload"]["experiment"]["edges"]) == 2
     html = tmp / "experiment.html"
     html.write_bytes(base64.b64decode(extract(dom, "html-export"), validate=True))
     reopened = chrome(html)
     assert "Exported browser preview" in reopened
     assert 'id="tick-label"' in reopened
-    print("Chromium smoke PASS: edit, graph, timeline, strict import, HTML export/reopen, standalone Python replay")
+    print("Chromium smoke PASS: edit, graph, timeline, strict import, canonical receipt download/reimport, HTML export/reopen, standalone Python replay")

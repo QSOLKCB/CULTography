@@ -199,5 +199,23 @@
     }
     const result=value(0);ws();assert(i===text.length,"unexpected JSON token (floats are not supported)");return result;
   }
-  globalThis.CultEngine={evolve,parseJSON,order};
+  // Match Python canonical JSON for the browser's supported safe-integer domain.
+  // Escape DEL and non-ASCII code units (including surrogate pairs), as Python
+  // ensure_ascii=True does. Sort keys by Unicode code point, including integer-like keys.
+  function canonicalJSON(value) {
+    const quote=s=>JSON.stringify(s).replace(/[\x7f-\uffff]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+    function encode(x) {
+      if(x===null||typeof x==="boolean")return JSON.stringify(x);
+      if(typeof x==="string")return quote(x);
+      if(typeof x==="number") {
+        assert(Number.isSafeInteger(x),"unsafe integer; use a rational string");
+        return JSON.stringify(x);
+      }
+      if(Array.isArray(x))return "["+x.map(encode).join(",")+"]";
+      assert(obj(x),"expected JSON value");
+      return "{"+Object.keys(x).sort(order).map(k=>quote(k)+":"+encode(x[k])).join(",")+"}";
+    }
+    return encode(value);
+  }
+  globalThis.CultEngine={evolve,parseJSON,order,canonicalJSON};
 })();

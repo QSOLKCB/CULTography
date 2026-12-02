@@ -1,7 +1,7 @@
 /* Browser workbench. Imported data is rendered as text, never executable markup. */
 (() => {
   const $=id=>document.getElementById(id);
-  const {evolve,parseJSON,order}=globalThis.CultEngine;
+  const {evolve,parseJSON,order,canonicalJSON}=globalThis.CultEngine;
   const shell=document.documentElement.cloneNode(true);
   const data=parseJSON($("data").textContent);
   const catalog=data.catalog;
@@ -254,7 +254,7 @@
   bind("json",()=>{ensureApplied();download("experiment.json",JSON.stringify(model,null,2)+"\n","application/json");});
   bind("python",()=>download("experiment.py",pythonSource(),"text/x-python"));
   bind("html",()=>download("experiment.html",htmlSource(),"text/html"));
-  bind("receipt",()=>{if(receipt)download("receipt.json",JSON.stringify(receipt,null,2)+"\n","application/json");});
+  bind("receipt",()=>{if(receipt)download("receipt.json",checkedSize(canonicalJSON(receipt)+"\n"),"application/json");});
   bind("verify",async()=>{if(!local||!receipt)return;const version=revision,current=receipt;const answer=await request("/api/verify",current);if(version!==revision||current!==receipt)return;trust=answer.verified?"Python replay verified":"Python replay failed";renderResult();notice(trust);});
   if(data.session) {
     const s=data.session;command=s.command;model=clone(s.model);preset=null;$("rounds").value=s.max_rounds;
