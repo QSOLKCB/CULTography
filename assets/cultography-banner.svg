@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">CULTography — Computational Cultography, v1.0.0</title>
+  <desc id="desc">A dark scientific instrument panel with a geometric network of connected communities, a highlighted contradictory cycle, and the words Construct. Observe. Challenge. Reproduce.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#0b1420"/>
+      <stop offset="1" stop-color="#152b36"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#607e8e" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="1278" height="358" rx="18" fill="url(#bg)" stroke="#405563" stroke-width="2"/>
+  <rect x="18" y="18" width="1244" height="324" rx="10" fill="url(#grid)"/>
+  <path d="M38 35H1242 M38 325H1242" stroke="#6da5a7" stroke-opacity=".35"/>
+  <path d="M770 56V304" stroke="#6da5a7" stroke-opacity=".3"/>
+  <g font-family="monospace">
+    <text x="48" y="66" fill="#79d8c5" font-size="17" letter-spacing="2">QSOL-IMC / CULT-010</text>
+    <text x="48" y="145" fill="#eef7fa" font-family="sans-serif" font-size="76" font-weight="bold" letter-spacing="-3">CULT<tspan fill="#65e2c4">ography</tspan></text>
+    <text x="51" y="185" fill="#c6d8e1" font-family="sans-serif" font-size="25">Computational Cultography</text>
+    <text x="51" y="215" fill="#a9bdc8" font-family="sans-serif" font-size="20">An experimental laboratory for belief dynamics</text>
+    <path d="M51 239H708" stroke="#405563"/>
+    <text x="51" y="267" fill="#65e2c4" font-size="15">CONSTRUCT. OBSERVE. CHALLENGE. REPRODUCE.</text>
+    <text x="51" y="298" fill="#a9bdc8" font-size="15">7 ENGINES / 44 INPUTS / 49 RECEIPTS</text>
+    <rect x="1047" y="45" width="183" height="32" rx="5" fill="#203f43" stroke="#65e2c4"/>
+    <text x="1138.5" y="66" fill="#a6f4df" font-size="15" text-anchor="middle">RELEASE 1.0.0</text>
+  </g>
+  <g fill="none" stroke-linejoin="round">
+    <path d="M852 116L936 155L849 203Z" fill="#65e2c4" fill-opacity=".07" stroke="#65e2c4" stroke-width="2.5"/>
+    <path d="M936 155L1030 110L1078 218Z" fill="#e8b279" fill-opacity=".06" stroke="#e8b279" stroke-width="2.5"/>
+    <path d="M1030 110L1078 218" stroke="#132330" stroke-width="6"/>
+    <path d="M1030 110L1078 218" stroke="#e8b279" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <path d="M1078 218L1175 151L1200 240Z" fill="#65e2c4" fill-opacity=".07" stroke="#65e2c4" stroke-width="2.5"/>
+    <path d="M849 203L916 259L1078 218M1030 110L1175 151" stroke="#7595aa" stroke-width="1.5" stroke-dasharray="4 6"/>
+  </g>
+  <g fill="#132b33" stroke="#65e2c4" stroke-width="2.5">
+    <circle cx="852" cy="116" r="13"/><circle cx="849" cy="203" r="13"/>
+    <circle cx="936" cy="155" r="15"/><circle cx="1175" cy="151" r="13"/>
+    <circle cx="1200" cy="240" r="13"/>
+  </g>
+  <g fill="#352b24" stroke="#e8b279" stroke-width="2.5">
+    <circle cx="1030" cy="110" r="13"/><circle cx="1078" cy="218" r="15"/>
+  </g>
+  <circle cx="916" cy="259" r="10" fill="#213441" stroke="#7595aa" stroke-width="2"/>
+  <g font-family="monospace" font-size="12" fill="#c6d8e1" text-anchor="middle">
+    <text x="852" y="120">A</text><text x="849" y="207">B</text>
+    <text x="936" y="159">C</text><text x="1030" y="114">D</text>
+    <text x="1078" y="222">E</text><text x="1175" y="155">F</text>
+    <text x="1200" y="244">G</text><text x="916" y="263">H</text>
+    <text x="1070" y="147" fill="#e8b279">H != I</text>
+    <text x="1012" y="298" font-size="13" letter-spacing="1">LOCAL != GLOBAL</text>
+  </g>
+</svg>
