@@ -43,7 +43,17 @@ HARNESS = r"""
     for(let i=0;i<50&&$('trust').textContent!=='Imported · unverified';i++)await new Promise(resolve=>setTimeout(resolve,10));
     assert($('trust').textContent==='Imported · unverified','receipt file reimport');
     put('receipt-export',encode(text));
+    // Import deliberately clears the selected reference. Reset now selects the
+    // first emergence preset (allowed-links), not the original fragmentation
+    // fixture. Select the intended four-agent reference explicitly.
+    assert($('preset').value==='','import clears reference selection');
     $('reset').click();
+    assert($('trust').textContent==='Build-time Python replay','reset restores reference receipt');
+    $('preset').value='emerge:emergence/fragmentation.json';
+    $('preset').dispatchEvent(new Event('change'));
+    assert($('preset').value==='emerge:emergence/fragmentation.json','fragmentation selected');
+    const baseline=JSON.parse($('raw').value);
+    assert(Object.keys(baseline.agents).length===4&&baseline.edges.length===3,'fragmentation baseline');
     $('edit-graph').click();
     assert($('trust').textContent==='No result','edit invalidates');
     const nodes=[...$('network').querySelectorAll('[role=button]')];
