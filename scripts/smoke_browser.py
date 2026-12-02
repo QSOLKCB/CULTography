@@ -74,6 +74,24 @@ HARNESS = r"""
     assert(!safe.includes('</scr'+'ipt><img src=x onerror=alert(1)>'),'HTML escaping');
     $('raw').value='{"a":1,"a":2}';$('raw').dispatchEvent(new Event('input'));$('apply').click();
     assert($('notice').textContent.includes('duplicate JSON key'),'strict parser');
+    // Delayed import must not overwrite a later reference selection.
+    let release,started=false;
+    const priorText=File.prototype.text;
+    try {
+      File.prototype.text=function(){started=true;return new Promise(resolve=>{release=resolve;});};
+      const delayed=new DataTransfer();
+      delayed.items.add(new File(['{}'],'delayed.json',{type:'application/json'}));
+      $('file').files=delayed.files;
+      $('file').dispatchEvent(new Event('change'));
+      assert(started,'delayed import started');
+      $('preset').value='emerge:emergence/fragmentation.json';
+      $('preset').dispatchEvent(new Event('change'));
+      release('{}');
+      await new Promise(resolve=>setTimeout(resolve,20));
+      assert($('preset').value==='emerge:emergence/fragmentation.json','stale import cannot replace preset');
+      assert(Object.keys(JSON.parse($('raw').value).agents).length===4,'later model retained');
+      assert($('trust').textContent==='Build-time Python replay','later receipt retained');
+    } finally {File.prototype.text=priorText;}
     put('smoke-result','PASS');
   } catch(e){put('smoke-result','FAIL: '+e.stack);}
 })();

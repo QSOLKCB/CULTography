@@ -6,6 +6,16 @@ Apache-2.0 licensed. A dependency-free Python reference implementation and a bro
 
 > Consensus is not truth. Convergence is not correctness. Local consistency is not global consistency.
 
+## v0.9.0 — ADVERSARIAL VERIFICATION (CULT-009)
+
+Independent analytical controls across all seven engines, pinned legacy receipt hashes, deliberate rehashed tampering, exact-head execution reports and browser import race regression. Run the complete audit from a clean checkout:
+
+```sh
+uv run --no-project python scripts/audit_exact_head.py --expected-head "$(git rev-parse HEAD)" --browser
+```
+
+The report separates executed checks from independent human/agent approval. See [ADVERSARIAL.md](ADVERSARIAL.md). No mathematical engine version or receipt schema is changed.
+
 ## v0.8.0 — THE LABORATORY (CULT-008)
 
 Two interoperable workspaces: edit `workspace.py` and run it with Python, or build/open the visual laboratory. The offline browser build includes replay-verified reference receipts from all seven engines, browser-native population experiments and exports to JSON, standalone Python and self-contained HTML.

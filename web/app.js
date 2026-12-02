@@ -223,7 +223,7 @@
   function pythonSource() {
     ensureApplied();
     const json=ascii(JSON.stringify(model,null,2)),lines=json.split("\n").map(s=>"    "+JSON.stringify(s+"\n")).join("\n");
-    return "#!/usr/bin/env python3\n# CULTography v0.8.0 export — Apache-2.0 (license included in embedded archive).\n# Edit MODEL_JSON or COMMAND, then run with Python 3.11+. No installation needed.\nimport base64\nimport json\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCOMMAND = "+JSON.stringify(command)+"\nMAX_ROUNDS = "+rounds()+"\nMODEL_JSON = (\n"+lines+"\n)\nARCHIVE = "+JSON.stringify(data.archive)+"\n\ndef main():\n    with tempfile.TemporaryDirectory() as tmp:\n        bundle = Path(tmp) / 'cultography.zip'\n        bundle.write_bytes(base64.b64decode(ARCHIVE, validate=True))\n        sys.path.insert(0, str(bundle))\n        from cultography.lab import execute, verify\n        from cultography.receipt import canonical\n        model = json.loads(MODEL_JSON)\n        receipt = execute(COMMAND, model, MAX_ROUNDS)\n        if not verify(receipt):\n            raise RuntimeError('receipt verification failed')\n        sys.stdout.buffer.write(canonical(receipt) + b'\\n')\n\nif __name__ == '__main__':\n    main()\n";
+    return "#!/usr/bin/env python3\n# CULTography v0.9.0 export — Apache-2.0 (license included in embedded archive).\n# Edit MODEL_JSON or COMMAND, then run with Python 3.11+. No installation needed.\nimport base64\nimport json\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCOMMAND = "+JSON.stringify(command)+"\nMAX_ROUNDS = "+rounds()+"\nMODEL_JSON = (\n"+lines+"\n)\nARCHIVE = "+JSON.stringify(data.archive)+"\n\ndef main():\n    with tempfile.TemporaryDirectory() as tmp:\n        bundle = Path(tmp) / 'cultography.zip'\n        bundle.write_bytes(base64.b64decode(ARCHIVE, validate=True))\n        sys.path.insert(0, str(bundle))\n        from cultography.lab import execute, verify\n        from cultography.receipt import canonical\n        model = json.loads(MODEL_JSON)\n        receipt = execute(COMMAND, model, MAX_ROUNDS)\n        if not verify(receipt):\n            raise RuntimeError('receipt verification failed')\n        sys.stdout.buffer.write(canonical(receipt) + b'\\n')\n\nif __name__ == '__main__':\n    main()\n";
   }
   function htmlSource() {
     ensureApplied();const copy=shell.cloneNode(true);
@@ -250,7 +250,16 @@
   bind("edit-graph",()=>{ensureApplied();invalidate();renderGraph();notice("Topology editing enabled. Select two agents to toggle a relationship.");});
   bind("reset",()=>loadPreset(preset??catalog.find(e=>e.command===command).id));bind("apply",applyRaw);bind("run",runExperiment);
   bind("import",()=>$("file").click());
-  $("file").addEventListener("change",()=>guard(async()=>{const file=$("file").files[0];if(!file)return;if(file.size>maxBytes)throw new Error("16 MiB limit exceeded");importValue(parseJSON(await file.text()));$("file").value="";}));
+  $("file").addEventListener("change",()=>guard(async()=>{
+    const file=$("file").files[0];if(!file)return;
+    // An import read is asynchronous. A later edit, preset or import supersedes it.
+    const version=++revision;
+    $("file").value="";
+    if(file.size>maxBytes)throw new Error("16 MiB limit exceeded");
+    const contents=await file.text();
+    if(version!==revision)return;
+    importValue(parseJSON(contents));
+  }));
   bind("json",()=>{ensureApplied();download("experiment.json",JSON.stringify(model,null,2)+"\n","application/json");});
   bind("python",()=>download("experiment.py",pythonSource(),"text/x-python"));
   bind("html",()=>download("experiment.html",htmlSource(),"text/html"));
