@@ -29,3 +29,5 @@ CULT-005 adds the [adaptive expression model and receipt schema](MASKS.md), reta
 CULT-006 adds [cycle transport and evidence propagation models](ECHO.md) under a distinct replay schema, with earlier engine identifiers unchanged.
 
 CULT-007 adds [population and sensitivity sweep experiments](EMERGENCE.md) under a distinct deterministic replay schema, with earlier engine identifiers unchanged.
+
+CULT-008 provides [Python and browser workspaces](LABORATORY.md), without changing any existing engine identifier or receipt schema.

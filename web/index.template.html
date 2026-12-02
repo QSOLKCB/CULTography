@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>CULTography | Experimental Laboratory</title>
+<style id="style"><!--STYLE--></style></head>
+<body>
+<header><div><span class="eyebrow">QSOL-IMC / CULT-008 / v0.8.0</span><h1>CULTography<span class="accent"> / Laboratory</span></h1><p>Construct. Observe. Challenge. Reproduce.</p></div><span id="mode" class="tag">Offline browser</span></header>
+<main id="shell">
+<section class="toolbar"><label>Engine<select id="engine"><option value="run">01 · Exact inference</option><option value="propagate">02 · Belief propagation</option><option value="discourse">03 · Discourse sheaves</option><option value="audit">04 · Consistency audit</option><option value="masks">05 · Adaptive masks</option><option value="echo">06 · Echo chambers</option><option value="emerge">07 · Emergence</option></select></label><label>Reference experiment<select id="preset"></select></label><label id="round-label">BP rounds<input id="rounds" type="number" min="1" max="64" value="16"></label><button id="run" class="primary">Run experiment</button></section>
+<p id="notice" role="status" aria-live="polite"></p>
+<div class="workspace"><section class="panel"><div class="section-head"><h2>01 / Construct</h2><button id="reset">Reset reference</button></div>
+<p class="muted">Edit fields directly or use the exact JSON representation. Changes invalidate the displayed result.</p>
+<div id="form"></div><details><summary>Advanced JSON editor</summary><label for="raw">Experiment JSON</label><textarea id="raw" spellcheck="false" rows="14"></textarea><button id="apply">Apply JSON</button></details>
+<div class="exports"><button id="import">Import JSON / receipt</button><input id="file" type="file" accept=".json,application/json" hidden><button id="json">Export JSON</button><button id="python">Export Python .py</button><button id="html">Export HTML .html</button></div></section>
+<section class="panel"><div class="section-head"><h2>02 / Observe</h2><span id="trust" class="tag">No result</span></div><div id="network"></div><div id="result-controls" hidden><label id="variant-label">Sweep variant<select id="variant"></select></label><label>Trajectory tick <output id="tick-label">0</output><input id="tick" type="range" min="0" max="0" value="0"></label></div><div id="metrics"></div><details><summary>Exact result / receipt</summary><pre id="result"></pre></details><div class="exports"><button id="receipt" disabled>Export receipt</button><button id="verify" disabled>Verify in local Python</button></div></section></div>
+<section class="panel notes"><h2>03 / Reproduce</h2><p>Python is the reference implementation. Static browser mode runs supported models independently and displays precomputed Python receipts for all reference examples. For arbitrary custom experiments across all seven engines, start the local Python server or export the standalone Python file.</p><pre>uv run --no-project python scripts/serve_lab.py</pre><p>Open the loopback address printed by the server. No uploads, accounts, remote API or external JavaScript libraries.</p></section>
+</main><footer>Apache-2.0 · Synthetic experiments only · Consensus is not truth.</footer>
+<script id="data" type="application/json"><!--DATA--></script><script id="code"><!--SCRIPT--></script></body></html>
