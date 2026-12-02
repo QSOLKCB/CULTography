@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from .oracle import ModelError
-from .receipt import canonical, run, run_propagation, run_discourse, run_consistency, verify
+from .receipt import canonical, run, run_propagation, run_discourse, run_consistency, run_masks, verify
 
 MAX_INPUT_BYTES = 16 * 1024 * 1024
 
@@ -34,7 +34,7 @@ def load(path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="CULTography finite inference")
-    parser.add_argument("command", choices=("run", "propagate", "discourse", "audit", "verify"))
+    parser.add_argument("command", choices=("run", "propagate", "discourse", "audit", "masks", "verify"))
     parser.add_argument("file")
     parser.add_argument("--max-rounds", type=int, default=None)
     args = parser.parse_args(argv)
@@ -42,13 +42,15 @@ def main(argv=None):
         parser.error("--max-rounds is only valid with propagate")
     try:
         data = load(args.file)
-        if args.command in ("run", "propagate", "discourse", "audit"):
+        if args.command in ("run", "propagate", "discourse", "audit", "masks"):
             if args.command == "run":
                 receipt = run(data)
             elif args.command == "discourse":
                 receipt = run_discourse(data)
             elif args.command == "audit":
                 receipt = run_consistency(data)
+            elif args.command == "masks":
+                receipt = run_masks(data)
             else:
                 receipt = run_propagation(data, 16 if args.max_rounds is None else args.max_rounds)
             encoded = canonical(receipt)
