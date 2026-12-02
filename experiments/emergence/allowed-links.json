@@ -1,0 +1,34 @@
+{
+  "kind": "population",
+  "agents": {
+    "A": {
+      "private": 0,
+      "public": 0,
+      "pinned": false
+    },
+    "B": {
+      "private": 0,
+      "public": 0,
+      "pinned": false
+    },
+    "C": {
+      "private": 0,
+      "public": 0,
+      "pinned": false
+    }
+  },
+  "edges": [],
+  "steps": 8,
+  "private_rate": 0,
+  "anchor_rate": 0,
+  "social_rate": 0,
+  "join": "1/2",
+  "leave": 1,
+  "basis": "private",
+  "allowed_edges": [
+    [
+      "A",
+      "B"
+    ]
+  ]
+}

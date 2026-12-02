@@ -5,6 +5,7 @@ import json
 from .discourse import diffuse
 from .masks import adapt
 from .echo import investigate
+from .emergence import evolve
 from .consistency import audit
 from .comparison import compare
 from .oracle import infer, ModelError
@@ -21,6 +22,8 @@ MASKS_SCHEMA = "cultography.masks.v1"
 MASKS_ENGINE = "0.5.0"
 ECHO_SCHEMA = "cultography.echo.v1"
 ECHO_ENGINE = "0.6.0"
+EMERGENCE_SCHEMA = "cultography.emergence.v1"
+EMERGENCE_ENGINE = "0.7.0"
 
 
 def canonical(value):
@@ -77,6 +80,13 @@ def run_echo(experiment):
     return {"payload": payload, "sha256": digest(payload)}
 
 
+def run_emergence(experiment):
+    result = evolve(experiment)
+    payload = {"schema": EMERGENCE_SCHEMA, "engine": EMERGENCE_ENGINE,
+               "experiment": json.loads(canonical(experiment)), "result": result}
+    return {"payload": payload, "sha256": digest(payload)}
+
+
 def verify(receipt):
     """Check both integrity and exact replay; raise on malformed input."""
     if not isinstance(receipt, dict) or set(receipt) != {"payload", "sha256"}:
@@ -87,7 +97,7 @@ def verify(receipt):
     fields = {"schema", "engine", "experiment", "result"}
     if payload.get("schema") == BP_SCHEMA:
         fields.add("max_rounds")
-    elif payload.get("schema") not in (SCHEMA, DISCOURSE_SCHEMA, CONSISTENCY_SCHEMA, MASKS_SCHEMA, ECHO_SCHEMA):
+    elif payload.get("schema") not in (SCHEMA, DISCOURSE_SCHEMA, CONSISTENCY_SCHEMA, MASKS_SCHEMA, ECHO_SCHEMA, EMERGENCE_SCHEMA):
         return False
     if set(payload) != fields:
         return False
@@ -114,6 +124,10 @@ def verify(receipt):
             if payload["engine"] != ECHO_ENGINE:
                 return False
             replay = run_echo(payload["experiment"])
+        elif payload["schema"] == EMERGENCE_SCHEMA:
+            if payload["engine"] != EMERGENCE_ENGINE:
+                return False
+            replay = run_emergence(payload["experiment"])
         else:
             if payload["engine"] != EXACT_ENGINE:
                 return False

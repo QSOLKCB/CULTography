@@ -49,3 +49,7 @@ The [adaptive expression experiment](MASKS.md) extends fixed discourse maps usin
 ## CULT-006 cycle transport and provenance
 
 The [echo experiments](ECHO.md) separate invertible linear holonomy from repeated likelihood contributions. Fundamental rooted cycle constraints agree with exact coboundary nullity; the separate evidence control assumes immutable observation IDs and conditional independence between distinct IDs. No claim about HATCC or arbitrary correlated evidence follows.
+
+## CULT-007 synthetic population dynamics
+
+The [emergence experiment](EMERGENCE.md) uses a separate scalar adaptive graph model to study connectivity, fragmentation and reconnection with exact private/public disagreement metrics. Component membership is an operational definition; parameter sweeps are conditional on a fixed initial population. No direct coupling to holonomy or evidence likelihoods is claimed.

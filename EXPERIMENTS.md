@@ -27,3 +27,5 @@ CULT-004 adds the [marginal consistency experiment format](CONSISTENCY.md), with
 CULT-005 adds the [adaptive expression model and receipt schema](MASKS.md), retaining all earlier engine identifiers.
 
 CULT-006 adds [cycle transport and evidence propagation models](ECHO.md) under a distinct replay schema, with earlier engine identifiers unchanged.
+
+CULT-007 adds [population and sensitivity sweep experiments](EMERGENCE.md) under a distinct deterministic replay schema, with earlier engine identifiers unchanged.
