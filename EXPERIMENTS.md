@@ -23,3 +23,5 @@ For cross-version replay retain the original engine; the verifier checks the eng
 CULT-003 adds a separate [discourse model and receipt schema](DISCOURSE.md), retaining the exact and propagation engine identifiers independently of package version.
 
 CULT-004 adds the [marginal consistency experiment format](CONSISTENCY.md), with its own receipt schema and unchanged legacy engine identifiers.
+
+CULT-005 adds the [adaptive expression model and receipt schema](MASKS.md), retaining all earlier engine identifiers.

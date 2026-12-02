@@ -36,8 +36,12 @@ The conventional factor-graph sum-product experiment is specified in [PROPAGATIO
 
 ## CULT-003 discourse sheaves
 
-The [fixed-map discourse experiment](DISCOURSE.md) implements the Euclidean cellular sheaf Laplacian and explicit Euler steps, with pinned vertices. It distinguishes zero disagreement from constrained stationarity and private opinions from edge-specific expressions. Adaptive maps and theorem-specific audits are deferred.
+The [fixed-map discourse experiment](DISCOURSE.md) implements the Euclidean cellular sheaf Laplacian and explicit Euler steps, with pinned vertices. It distinguishes zero disagreement from constrained stationarity and private opinions from edge-specific expressions. Adaptive maps and theorem-specific audits were deferred at that milestone.
 
 ## CULT-004 marginal extension
 
 The [consistency audit](CONSISTENCY.md) treats prescribed marginals as equality constraints, not potentials. Exact bounded basis enumeration distinguishes feasibility and uniqueness from overlap agreement and returns explicit witnesses. The revision-specific audit identifies the precise hypotheses of Theorem 5.15. General cohomological diagnostics and holonomy remain future work.
+
+## CULT-005 adaptive expression
+
+The [adaptive expression experiment](MASKS.md) extends fixed discourse maps using exact alternating block descent with optional map-drift regularization. Private movement and public agreement are measured separately; zero-map collapse is a degeneracy control. The model does not infer deception or motive in real people.

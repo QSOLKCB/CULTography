@@ -6,6 +6,17 @@ Apache-2.0 licensed. A dependency-free Python reference implementation and a pla
 
 > Consensus is not truth. Convergence is not correctness. Local consistency is not global consistency.
 
+## v0.5.0 — MASKS (CULT-005)
+
+Adaptive opinion and expression maps with independently frozen blocks, exact alternating gradient steps, a map-drift regularizer and separately recorded private drift, map drift and public disagreement.
+
+```sh
+uv run --no-project python -m cultography masks experiments/masks/expression-reversal.json > masks.json
+uv run --no-project python -m cultography verify masks.json
+```
+
+Seven controls distinguish private consensus, expression reversal, zero-map collapse, regularized stationarity, coupled updates, context-dependent expression and rectangular maps. See [adaptive model contract](MASKS.md).
+
 ## v0.4.0 — CONTRADICTION (CULT-004)
 
 Exact local-to-global marginal extension audit with explicit overlap conflicts, nonnegative feasibility, unique/nonunique extension witnesses and honest search-budget diagnostics.
