@@ -1,0 +1,78 @@
+{
+  "kind": "sweep",
+  "base": {
+    "kind": "population",
+    "agents": {
+      "A": {
+        "private": -1,
+        "public": -1,
+        "pinned": false
+      },
+      "B": {
+        "private": -1,
+        "public": -1,
+        "pinned": false
+      },
+      "C": {
+        "private": 1,
+        "public": 1,
+        "pinned": false
+      },
+      "D": {
+        "private": 1,
+        "public": 1,
+        "pinned": false
+      }
+    },
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "steps": 8,
+    "private_rate": 0,
+    "anchor_rate": 0,
+    "social_rate": 0,
+    "join": "1/2",
+    "leave": 1,
+    "basis": "private"
+  },
+  "variants": [
+    {
+      "id": "narrow",
+      "overrides": {
+        "join": 0,
+        "leave": 0
+      }
+    },
+    {
+      "id": "medium",
+      "overrides": {
+        "join": "1/2",
+        "leave": 1
+      }
+    },
+    {
+      "id": "wide",
+      "overrides": {
+        "join": 2,
+        "leave": 2
+      }
+    },
+    {
+      "id": "fixed",
+      "overrides": {
+        "rewire": false
+      }
+    }
+  ]
+}

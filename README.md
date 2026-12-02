@@ -6,6 +6,18 @@ Apache-2.0 licensed. A dependency-free Python reference implementation and a pla
 
 > Consensus is not truth. Convergence is not correctness. Local consistency is not global consistency.
 
+## v0.7.0 — EMERGENCE (CULT-007)
+
+Deterministic synthetic adaptive networks with separate private and public states, hysteretic link formation and removal, exact community transitions and within/between-component variance. Explicit sensitivity sweeps compare identical starting populations.
+
+```sh
+uv run --no-project python -m cultography emerge experiments/emergence/reconnection.json > emerge.json
+uv run --no-project python -m cultography emerge experiments/emergence/threshold-sweep.json > sweep.json
+uv run --no-project python -m cultography verify sweep.json
+```
+
+Nine controls distinguish fragmentation, formation, reconnection, masked agreement, consensus, oscillation, permitted topology and sensitivity to thresholds and expression rules. See [EMERGENCE.md](EMERGENCE.md).
+
 ## v0.6.0 — ECHO CHAMBERS (CULT-006)
 
 Exact fundamental-cycle holonomy for invertible discourse maps and independent repeated-evidence/provenance experiments. Compare common fixed-space dimension against coboundary nullity; compare naive packet counting against immutable-ID deduplication.
