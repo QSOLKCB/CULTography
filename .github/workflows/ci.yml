@@ -126,3 +126,24 @@ jobs:
           name: exact-head-audit
           path: audit-reports/
           if-no-files-found: warn
+  research-archive:
+    needs: [reference, laboratory, exact-head-audit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify research archive
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python scripts/test_research_archive.py --expected-head "$EXPECTED_HEAD" --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CULTography-v1.0.0-candidate
+          path: dist/
+          if-no-files-found: error

@@ -1,0 +1,23 @@
+{
+  "title": "CULTography v1.0.0 — Computational Cultography: An Experimental Laboratory for Belief Dynamics",
+  "upload_type": "software",
+  "description": "A dependency-free exact-rational Python laboratory and offline browser workbench for synthetic belief dynamics. Seven bounded reference engines explore finite inference, sum-product propagation, discourse sheaves, marginal extension, adaptive expression, cycle transport and repeated evidence, and adaptive populations. The research archive includes source, experimental inputs, replayable receipts and a self-contained HTML laboratory. Results are synthetic mathematical controls, not empirical classifications of people; independent review and publication decisions remain separate from automated replay.",
+  "creators": [
+    {
+      "name": "Slade, Trent",
+      "affiliation": "QSOL-IMC"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "access_right": "open",
+  "keywords": [
+    "belief propagation",
+    "discourse sheaves",
+    "marginal extension",
+    "holonomy",
+    "opinion dynamics",
+    "reproducible research",
+    "computational cultography"
+  ]
+}

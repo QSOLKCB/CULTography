@@ -6,6 +6,17 @@ Apache-2.0 licensed. A dependency-free Python reference implementation and a bro
 
 > Consensus is not truth. Convergence is not correctness. Local consistency is not global consistency.
 
+## v1.0.0 — COMPUTATIONAL CULTOGRAPHY (CULT-010)
+
+Reproducible research archive with exact source identity, all experiment inputs and replayable receipts, an offline laboratory, file-level integrity inventory and software citation/deposit metadata.
+
+```sh
+uv run --no-project python scripts/research_archive.py build --expected-head "$(git rev-parse HEAD)" --archive dist/CULTography-v1.0.0.zip
+uv run --no-project python scripts/research_archive.py verify --expected-head "$(git rev-parse HEAD)" --archive dist/CULTography-v1.0.0.zip
+```
+
+See [research archive and release gates](RESEARCH-ARCHIVE.md). Candidate artifacts are not a publication or independent approval.
+
 ## v0.9.0 — ADVERSARIAL VERIFICATION (CULT-009)
 
 Independent analytical controls across all seven engines, pinned legacy receipt hashes, deliberate rehashed tampering, exact-head execution reports and browser import race regression. Run the complete audit from a clean checkout:

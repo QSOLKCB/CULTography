@@ -1,0 +1,87 @@
+# CULT-010 — Computational Cultography
+
+## Research contribution
+
+CULTography is a bounded computational instrument for separating inference,
+local compatibility, global realizability, public expression, network connectivity
+and evidence provenance. It is not a classifier of people or a single unified
+theory of social behaviour. The seven engines have distinct assumptions.
+
+| Engine | Representative result | Scope |
+| --- | --- | --- |
+| Foundations | Correlated pair: conditional B = (1/4, 3/4) | Exact finite nonnegative factors |
+| Propagation | Loopy ternary fixed point has TV error 8/105 | Singleton estimates only |
+| Discourse | Pinned conflict stationary at energy 1 | Fixed Euclidean linear restrictions |
+| Contradiction | Soft triangle infeasible; parity nonunique | Bounded marginal extension |
+| Masks | Zero-map collapse erases measured disagreement | Alternating block descent, not motive inference |
+| Echo chambers | One observation repeated five times: 32/33 vs 2/3 | Immutable IDs, conditional independence; separate invertible holonomy |
+| Emergence | Removing bridge changes within/between variance, total unchanged | Scalar adaptive graph; components as communities |
+
+These analytical controls and replay tests establish their specified results,
+not universal correctness, empirical truth or a refutation of an entire paper.
+The revision-specific Theorem 5.15 analysis remains in THEOREM-5.15.md and
+requires independent mathematical review. HATCC is not implemented.
+
+## Reproduce
+
+From a clean exact checkout (Python 3.11+; Git; no runtime dependencies):
+
+    uv run --no-project python scripts/research_archive.py build --expected-head "$(git rev-parse HEAD)" --archive dist/CULTography-v1.0.0.zip
+    uv run --no-project python scripts/research_archive.py verify --expected-head "$(git rev-parse HEAD)" --archive dist/CULTography-v1.0.0.zip
+
+The ZIP contains all tracked regular source files under source/, canonical
+receipts under receipts/<engine>/, experiment-index.json, the standalone
+laboratory/index.html and MANIFEST.json. The manifest records exact source
+head/tree and SHA-256/length of every other member. A detached SHA-256 file
+covers the ZIP. The expected 44 inputs produce 49 receipts because the five
+root factor fixtures execute through both inference and propagation.
+
+ZIP members have sorted paths, fixed timestamps, regular-file attributes
+and no outer compression. Inner HTML package compression uses the installed
+Python/zlib; byte-identical full builds are tested within the same toolchain,
+not promised across different Python/zlib versions. No wall clock, absolute
+checkout path or CI run ID enters the archive. Verification reconstructs the
+trusted expected entries from the specified clean checkout, including replay
+and HTML build, and compares every byte. It does not execute archive contents.
+Use the matching toolchain for byte-exact verification. For individual receipt
+replay, use the original engine schema with the ordinary verify CLI. Checksums
+are integrity evidence, not authentication or signatures.
+
+Archive limits: 64 MiB, 1,024 members, stored regular files only, unique safe
+relative paths. Source is read from Git blobs and compared with working files.
+No uploaded owner exports, ignored receipts, credentials, CI logs or local
+research data are intentionally collected. Tracked content must itself be
+reviewed before distribution. Do not treat an arbitrary downloaded ZIP's
+embedded source or manifest as trusted; obtain the trusted exact checkout.
+
+## Verification and release gate
+
+Run the existing CULT-009 exact-head audit with --browser. Retain its report
+and log hashes separately from the deterministic research ZIP; environment
+and execution observations are not reproducible archive content. The new CI
+archive job checks out the exact PR head after the other jobs pass, builds
+twice, checks inventory, replays and challenges rehashed tampering, missing
+members, duplicate names and unsafe paths. The archive job uploads a candidate
+artifact, not a release or publication.
+
+- [ ] All CI jobs pass on the final exact candidate SHA.
+- [ ] Independent mathematical and code review, including the theorem-specific argument.
+- [ ] Review local HTTP and browser trust boundaries; resolve or explicitly record findings.
+- [ ] Owner approves final source, authorship, attribution and research claims.
+- [ ] Merge; rerun exact-head verification on the release commit.
+- [ ] Owner creates immutable v1.0.0 tag on the verified release commit.
+- [ ] Generate final archive from that commit; verify its detached checksum and replay.
+- [ ] Owner approves publication and deposits the final archive; record assigned DOI only after deposit.
+
+CITATION.cff and .zenodo.json are proposed software metadata, not a deposited
+record. Kirby Urner and Ryan Buchanan are acknowledged for discussions;
+authorship or endorsement is not inferred. No DOI, independent approval,
+tag or publication is generated by this script or CI.
+
+## Limitations
+
+Finite bounds, exact arithmetic costs, independent-ID assumptions, scope of
+linear sheaf transport, scalar network modelling and static browser execution
+limits remain as documented by each engine. The browser executes custom
+population models; other custom engines require local Python or standalone
+Python export. Existing receipt versions 0.1.0 through 0.7.0 remain unchanged.

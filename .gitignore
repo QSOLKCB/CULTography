@@ -7,3 +7,5 @@ site/
 workspace-receipt.json
 
 audit-reports/
+
+dist/
