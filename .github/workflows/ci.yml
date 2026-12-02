@@ -90,3 +90,18 @@ jobs:
             cmp "$RUNNER_TEMP/a.json" "$RUNNER_TEMP/b.json"
             python -m cultography verify "$RUNNER_TEMP/a.json"
           done
+  laboratory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python scripts/build_lab.py
+      - name: Browser differential tests (development harness only)
+        run: node scripts/test_browser.js
+      - name: Chromium editor and standalone export smoke
+        run: python scripts/smoke_browser.py

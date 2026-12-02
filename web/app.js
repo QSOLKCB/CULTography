@@ -174,7 +174,7 @@
     table.append(body);target.append(table);
   }
   function renderResult() {
-    $("trust").textContent=trust;$("receipt").disabled=!receipt;$("verify").disabled=!receipt||!local||busy;
+    $("edit-graph").hidden=command!=="emerge"||model?.kind!=="population";$("trust").textContent=trust;$("receipt").disabled=!receipt;$("verify").disabled=!receipt||!local||busy;
     const r=activeResult(),s=selectedSnapshot(),target=$("metrics");target.replaceChildren();
     $("result-controls").hidden=!r?.history;$("variant-label").hidden=result?.kind!=="sweep";
     $("tick-label").textContent=s?.tick??$("tick").value;
@@ -185,7 +185,7 @@
       if(s)for(const key of ["energy","objective","private_drift_squared","map_drift_squared","map_norm_squared","component_count","largest_component","expression_gap","private_edge_disagreement","public_edge_disagreement"])if(own(s,key))metric(grid,key.replaceAll("_"," "),s[key]);
       target.append(grid);
       if(s?.private_variance)rowsTable(target,[["Private variance",s.private_variance],["Public variance",s.public_variance],["Components",s.components],["Added edges",s.added_edges],["Removed edges",s.removed_edges],["Splits",s.splits],["Merges",s.merges]]);
-      if(s?.nodes)rowsTable(target,Object.entries(s.nodes).map(([v,o])=>[v,"naive "+o.naive_posterior+" / dedup "+o.deduplicated_posterior+" · copies "+JSON.stringify(o.counts)]));
+      if(s?.nodes&&typeof s.nodes==="object")rowsTable(target,Object.entries(s.nodes).map(([v,o])=>[v,"naive "+o.naive_posterior+" / dedup "+o.deduplicated_posterior+" · copies "+JSON.stringify(o.counts)]));
       if(s?.opinions)rowsTable(target,Object.entries(s.opinions).map(([v,o])=>[v,o]));
       if(r.marginal)rowsTable(target,r.marginal.map(o=>[o.states.join(", "),o.probability]));
       if(r.propagation?.beliefs)rowsTable(target,Object.entries(r.propagation.beliefs).map(([v,o])=>[v,o]));
@@ -232,7 +232,7 @@
   }
   function importValue(value) {
     if(value&&value.payload&&typeof value.sha256==="string") {
-      const p=value.payload,cmd=schemaCommands[p.schema];if(!cmd||!p.experiment||!p.result)throw new Error("Unknown or incomplete receipt");
+      const p=value.payload,cmd=own(schemaCommands,p.schema)?schemaCommands[p.schema]:null;if(!cmd||!p.experiment||!p.result)throw new Error("Unknown or incomplete receipt");
       revision++;command=cmd;model=clone(p.experiment);receipt=clone(value);result=receipt.payload.result;trust="Imported · unverified";
       $("rounds").value=p.max_rounds??16;preset=null;
     } else {
@@ -247,6 +247,7 @@
   $("rounds").addEventListener("change",()=>{invalidate();notice("BP rounds changed.");});
   $("raw").addEventListener("input",()=>{pending=true;invalidate();notice("Pending JSON edits. Apply JSON or run/export.");});
   $("variant").addEventListener("change",configureTicks);$("tick").addEventListener("input",renderResult);
+  bind("edit-graph",()=>{ensureApplied();invalidate();renderGraph();notice("Topology editing enabled. Select two agents to toggle a relationship.");});
   bind("reset",()=>loadPreset(preset??catalog.find(e=>e.command===command).id));bind("apply",applyRaw);bind("run",runExperiment);
   bind("import",()=>$("file").click());
   $("file").addEventListener("change",()=>guard(async()=>{const file=$("file").files[0];if(!file)return;if(file.size>maxBytes)throw new Error("16 MiB limit exceeded");importValue(parseJSON(await file.text()));$("file").value="";}));

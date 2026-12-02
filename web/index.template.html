@@ -8,7 +8,7 @@
 <main id="shell">
 <section class="toolbar"><label>Engine<select id="engine"><option value="run">01 · Exact inference</option><option value="propagate">02 · Belief propagation</option><option value="discourse">03 · Discourse sheaves</option><option value="audit">04 · Consistency audit</option><option value="masks">05 · Adaptive masks</option><option value="echo">06 · Echo chambers</option><option value="emerge">07 · Emergence</option></select></label><label>Reference experiment<select id="preset"></select></label><label id="round-label">BP rounds<input id="rounds" type="number" min="1" max="64" value="16"></label><button id="run" class="primary">Run experiment</button></section>
 <p id="notice" role="status" aria-live="polite"></p>
-<div class="workspace"><section class="panel"><div class="section-head"><h2>01 / Construct</h2><button id="reset">Reset reference</button></div>
+<div class="workspace"><section class="panel"><div class="section-head"><h2>01 / Construct</h2><div class="exports"><button id="edit-graph">Edit topology</button><button id="reset">Reset reference</button></div></div>
 <p class="muted">Edit fields directly or use the exact JSON representation. Changes invalidate the displayed result.</p>
 <div id="form"></div><details><summary>Advanced JSON editor</summary><label for="raw">Experiment JSON</label><textarea id="raw" spellcheck="false" rows="14"></textarea><button id="apply">Apply JSON</button></details>
 <div class="exports"><button id="import">Import JSON / receipt</button><input id="file" type="file" accept=".json,application/json" hidden><button id="json">Export JSON</button><button id="python">Export Python .py</button><button id="html">Export HTML .html</button></div></section>
