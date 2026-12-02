@@ -2,9 +2,21 @@
 
 **Computational Cultography — An Experimental Laboratory for Belief Dynamics**
 
-Apache-2.0 licensed. A dependency-free Python reference implementation and a planned VANILLAJS interactive laboratory.
+Apache-2.0 licensed. A dependency-free Python reference implementation and a browser-native interactive laboratory.
 
 > Consensus is not truth. Convergence is not correctness. Local consistency is not global consistency.
+
+## v0.8.0 — THE LABORATORY (CULT-008)
+
+Two interoperable workspaces: edit `workspace.py` and run it with Python, or build/open the visual laboratory. The offline browser build includes replay-verified reference receipts from all seven engines, browser-native population experiments and exports to JSON, standalone Python and self-contained HTML.
+
+```sh
+uv run --no-project python workspace.py
+uv run --no-project python scripts/build_lab.py
+uv run --no-project python scripts/serve_lab.py
+```
+
+Open `site/index.html` directly for offline browser mode, or the printed loopback URL for live Python execution of every engine. See [LABORATORY.md](LABORATORY.md) for the execution and export contract. GitHub Pages uses the generated artifact once Pages is configured for Actions.
 
 ## v0.7.0 — EMERGENCE (CULT-007)
 

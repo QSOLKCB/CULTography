@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 receipts/
+
+site/
+workspace-receipt.json

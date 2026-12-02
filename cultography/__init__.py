@@ -1,2 +1,2 @@
-"""Finite inference, discourse and synthetic population laboratory."""
-__version__ = "0.7.0"
+"""Finite inference and interactive experimental laboratory."""
+__version__ = "0.8.0"
