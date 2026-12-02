@@ -156,11 +156,14 @@ class EchoTests(unittest.TestCase):
         self.assertEqual(limited["status"], "copy_limit")
         self.assertEqual(limited["failed_tick"], 6)
         self.assertEqual(limited["history"], full["history"][:6])
+        # At tick 3 the difference 4/5 - 2/3 = 2/15 exceeds
+        # the three-bit denominator limit, before the odds do.
         with patch("cultography.discourse.MAX_BITS", 3):
             limited = investigate(model)
         self.assertEqual(limited["status"], "arithmetic_limit")
-        self.assertEqual(limited["failed_tick"], 6)
-        self.assertEqual(limited["history"], full["history"][:6])
+        self.assertEqual(limited["failed_tick"], 3)
+        self.assertEqual(limited["steps_completed"], 2)
+        self.assertEqual(limited["history"], full["history"][:3])
 
     def test_invalid(self):
         for change in ({"steps": True}, {"steps": 13}, {"links": [["A","A"]]},
